@@ -1,5 +1,9 @@
 # Orbita
 
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/307225dd-bb63-4d1a-a120-819b43e1a72f" />
+
+---
+
 Interaktywny Układ Słoneczny dla lat 1900–2149. Projekt korzysta z HTML, CSS i zwykłego JavaScriptu z Canvas 2D. Nie wymaga instalacji bibliotek, konta ani klucza API.
 
 ## Pierwsze uruchomienie
