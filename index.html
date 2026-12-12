@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Orbita — Układ Słoneczny</title>
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <canvas
+      id="space"
+      aria-label="Interaktywny widok Układu Słonecznego. Wybierz planetę przyciskami, aby odczytać jej położenie."
+    ></canvas>
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div class="wordmark">ORBITA</div>
+          <div class="tag">Obserwatorium Układu Słonecznego</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="badge"><span class="dot"></span> NASA / JPL HORIZONS</span
+        ><button id="about">O dokładności</button>
+      </div>
+    </header>
+    <div class="intro">
+      <div class="eyebrow">Osiem planet. Jeden moment.</div>
+      <h1>Nasz adres we Wszechświecie.</h1>
+      <p>Rzeczywiste położenia planet.<br />Spokojna perspektywa na większą całość.</p>
+    </div>
+    <aside class="panel" aria-label="Informacje o wybranej planecie">
+      <div class="planet-type" id="type">PLANETA SKALISTA · 03</div>
+      <div class="planet-title">
+        <h2 id="planet-name">Ziemia</h2>
+        <button id="follow" aria-pressed="false" title="Utrzymuj wybraną planetę w środku widoku">
+          Śledź
+        </button>
+      </div>
+      <div class="measure"><span>Od Słońca</span><b id="distance">—</b></div>
+      <div class="measure"><span>Prędkość względem Słońca</span><b id="speed">—</b></div>
+      <div class="measure"><span>Obrót wokół osi</span><b id="spin">—</b></div>
+      <div class="measure"><span>Kierunek obrotu</span><b id="direction">—</b></div>
+      <div class="measure"><span>Prędkość na równiku</span><b id="equator-speed">—</b></div>
+      <div class="measure"><span>Obieg Słońca</span><b id="year">—</b></div>
+      <div class="measure"><span>Średnica równikowa</span><b id="diameter">—</b></div>
+      <div class="measure"><span>Nad ekliptyką J2000</span><b id="height">—</b></div>
+      <p id="description">Nasz dom. Trzecia planeta od Słońca, z oceanami na powierzchni.</p>
+      <nav class="planet-list" id="planet-list" aria-label="Wybierz planetę"></nav>
+    </aside>
+    <div class="view-tools">
+      <label class="zoom-level" title="Wybierz powiększenie">
+        <output id="zoom-value">1×</output
+        ><select id="zoom-presets" aria-label="Wybierz powiększenie"></select> </label
+      ><button id="zoom-in" title="Przybliż" aria-label="Przybliż">+</button
+      ><button id="zoom-out" title="Oddal" aria-label="Oddal">−</button
+      ><button id="reset" title="Widok z góry" aria-label="Przywróć widok z góry">◎</button
+      ><button id="labels" title="Nazwy planet" aria-label="Pokaż nazwy planet" aria-pressed="true">
+        T</button
+      ><button
+        id="clean"
+        title="Tryb tapety — ukryj interfejs"
+        aria-label="Tryb tapety"
+        aria-pressed="false"
+      >
+        ⛶
+      </button>
+    </div>
+    <div class="hint">PRZECIĄGNIJ, ABY OBRÓCIĆ &nbsp; · &nbsp; PRZEWIŃ, ABY PRZYBLIŻYĆ</div>
+    <div class="bottom">
+      <div class="timeline" role="group" aria-label="Sterowanie czasem">
+        <div class="transport">
+          <button
+            id="backward"
+            aria-label="Odtwarzaj wstecz"
+            title="Odtwarzaj wstecz"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 16 16"><path d="M13 2 3 8l10 6Z" /></svg>
+          </button>
+          <button id="pause" aria-label="Pauza" title="Pauza">
+            <svg viewBox="0 0 16 16"><path d="M4 2h3v12H4zm5 0h3v12H9z" /></svg>
+          </button>
+          <button
+            id="forward"
+            aria-label="Odtwarzaj do przodu"
+            title="Odtwarzaj do przodu"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 16 16"><path d="M3 2 13 8 3 14Z" /></svg>
+          </button>
+        </div>
+        <select id="rate" aria-label="Tempo odtwarzania" title="Tempo odtwarzania">
+          <option value="0.041666666666666664">1 godz./s</option>
+          <option value="1">1 dzień/s</option>
+          <option value="5" selected>5 dni/s</option>
+          <option value="30">30 dni/s</option>
+          <option value="365.2425">1 rok/s</option>
+          <option value="1826.2125">5 lat/s</option>
+          <option value="3652.425">10 lat/s</option>
+        </select>
+        <div class="track">
+          <div class="tick-labels">
+            <span id="from"></span><output id="clock" for="scrub">Oś czasu</output
+            ><span id="to"></span>
+          </div>
+          <input
+            type="range"
+            min="-1"
+            max="1"
+            value="0"
+            step="1"
+            id="scrub"
+            aria-label="Moment obserwacji w UTC"
+            disabled
+          />
+        </div>
+        <select id="span" aria-label="Zakres osi czasu" title="Zakres wokół wybranej daty">
+          <option value="1">± 1 dzień</option>
+          <option value="7">± 7 dni</option>
+          <option value="30">± 30 dni</option>
+          <option value="90" selected>± 90 dni</option>
+          <option value="365">± 365 dni</option>
+          <option value="10y">± 10 lat</option>
+          <option value="100y">± 100 lat</option>
+        </select>
+      </div>
+      <div class="toolbar">
+        <div class="control">
+          <label for="date">Moment obserwacji · UTC</label
+          ><input
+            id="date"
+            type="datetime-local"
+            step="60"
+            min="1900-01-01T00:00"
+            max="2149-12-31T23:59"
+          />
+        </div>
+        <div class="split"></div>
+        <div class="control scale-control">
+          <label>Skala odległości</label>
+          <div class="segmented">
+            <button id="readable" class="active" aria-pressed="true">Czytelna</button
+            ><button id="physical" aria-pressed="false">Rzeczywista</button>
+          </div>
+        </div>
+        <div class="spacer"></div>
+        <div class="control refresh-control">
+          <label for="interval">Odświeżanie</label
+          ><select id="interval">
+            <option value="1">Co godzinę</option>
+            <option value="3">Co 3 godziny</option>
+            <option value="6" selected>Co 6 godzin</option>
+            <option value="12">Co 12 godzin</option>
+          </select>
+        </div>
+        <button class="live active" id="now">● Obecny układ</button>
+      </div>
+      <div class="footer">
+        <span id="status" role="status">Wczytuję efemerydy NASA/JPL…</span
+        ><span id="scale-note">Odległości skompresowane · wielkości planet umowne</span
+        ><a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener"
+          >Źródło danych</a
+        >
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status">Wczytuję dane planet…</div>
+    <dialog id="info">
+      <h2>Piękny widok. Rzeczywiste dane.</h2>
+      <p>
+        Współrzędne i prędkości środków planet pochodzą z
+        <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener"
+          >NASA/JPL Horizons</a
+        >. Efemerydy JPL uwzględniają wzajemne oddziaływania grawitacyjne i poprawki
+        relatywistyczne.
+      </p>
+      <p>
+        <strong>Co jest dokładne?</strong> Pozycje geometryczne względem środka Słońca dla wskazanej
+        chwili UTC w układzie ekliptycznym J2000. Aplikacja ma lokalne dane JPL co 3 dni dla całego
+        okresu oraz co 12 godzin dla krótkich zakresów wokół 2026 roku. Opcjonalny serwer pozwala
+        uzupełnić dane co 12 godzin dla innych lat. Między próbkami pozycje i prędkości są
+        przybliżone za pomocą interpolacji Hermite’a. Nie są to pozycje pozorne na ziemskim niebie.
+        Kąt patrzenia możesz zmienić przeciągnięciem.
+      </p>
+      <p>
+        <strong>Obrót i obieg.</strong> Czas obrotu mierzymy względem odległych gwiazd. Dla Ziemi to
+        około 23 godziny i 56 minut. Doba słoneczna trwa średnio 24 godziny. Wenus i Uran obracają
+        się wstecznie względem ruchu orbitalnego. Prędkość na równiku to obwód równika podzielony
+        przez okres obrotu. U olbrzymów jest to wartość umowna, ponieważ ich atmosfery obracają się
+        różnie na różnych szerokościach. Okresy i promienie pochodzą z
+        <a href="https://ssd.jpl.nasa.gov/planets/phys_par.html" target="_blank" rel="noopener"
+          >tabel NASA/JPL</a
+        >.
+      </p>
+      <p>
+        <strong>Powiększenie.</strong> Kliknij mnożnik nad przyciskiem „+”, by wybrać zbliżenie. W
+        skali rzeczywistej możesz dojść do 128×. „Śledź” utrzymuje wybraną planetę w centrum, a „◎”
+        przywraca widok całego układu.
+      </p>
+      <p>
+        <strong>Co jest uproszczone?</strong> Rozmiary i wygląd planet oraz tło gwiazd są
+        ilustracyjne. Tryb „Czytelna” ściska odległości potęgowo (r⁰·⁴⁸), zachowując kierunki w
+        przestrzeni. „Rzeczywista” zachowuje proporcje odległości. Tarcze planet nadal są
+        powiększone. Linie orbit to chwilowe elipsy oskulacyjne wyznaczone z pozycji i prędkości —
+        nie pełne przyszłe trajektorie wielociałowe.
+      </p>
+      <p>
+        <strong>Oś czasu.</strong> Przesuń suwak lub włącz odtwarzanie w wybranym kierunku. Zakres
+        ustawia się wokół wskazanej chwili. Wybierz „± 100 lat”, aby prześledzić stulecie w około 20
+        sekund. Przy dużym przyspieszeniu szybkie planety mogą pozornie zmieniać kierunek między
+        klatkami. Aby zobaczyć ich ruch, zmniejsz tempo. Po dojściu do końca naciśnij ponownie
+        przycisk odtwarzania, aby przejść dalej. Zmiana daty lub przesunięcie suwaka zatrzymuje
+        automatyczne odświeżanie.
+      </p>
+      <p>
+        <strong>Odświeżanie.</strong> „Wróć do teraz” pokazuje układ dla bieżącej minuty UTC i
+        wznawia aktualizacje w wybranym odstępie. Zakres dat obejmuje lata 1900–2149. Dla dawnych
+        dat Horizons używa UT.
+      </p>
+      <p id="provenance"></p>
+      <button id="close-info">Rozumiem</button>
+    </dialog>
+    <script src="dane/horizons.js"></script>
+    <script src="src/planets.js"></script>
+    <script src="src/timeline.js"></script>
+    <script src="src/view.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
