@@ -1,90 +1,91 @@
 # Orbita
 
-[![Wersja 0.1.0](https://img.shields.io/badge/wersja-0.1.0-blue)](https://github.com/DamJanJot/uklad_sloneczny/releases/tag/v0.1.0)
-[![Licencja MIT](https://img.shields.io/badge/licencja-MIT-green)](LICENSE)
+[![Version 0.1.1](https://img.shields.io/badge/version-0.1.1-blue)](https://github.com/DamJanJot/uklad_sloneczny/releases/tag/v0.1.1)
+[![MIT License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/307225dd-bb63-4d1a-a120-819b43e1a72f" />
+![Orbita showing the Solar System with English controls](docs/screenshot.png)
 
----
+An interactive Solar System for the years 1900–2149. Built with HTML, CSS and plain JavaScript using Canvas 2D. No libraries, account or API key required.
 
-Interaktywny Układ Słoneczny dla lat 1900–2149. Projekt korzysta z HTML, CSS i zwykłego JavaScriptu z Canvas 2D. Nie wymaga instalacji bibliotek, konta ani klucza API.
+**Author:** [Damian (DamJanJot)](https://github.com/DamJanJot) · **Version:** `0.1.1` · **Code license:** MIT.
 
-**Autor:** [Damian (DamJanJot)](https://github.com/DamJanJot) · **Wersja:** `0.1.0` · **Licencja kodu:** MIT.
+## Downloads and releases
 
-## Pobieranie i wydania
+The [v0.1.1 release](https://github.com/DamJanJot/uklad_sloneczny/releases/tag/v0.1.1) includes:
 
-W [wydaniu v0.1.0](https://github.com/DamJanJot/uklad_sloneczny/releases/tag/v0.1.0) znajdziesz:
+- `Orbita-0.1.1.zip` — the complete project, ready to run and edit.
+- `Orbita.html` — a standalone file you can open directly in your browser.
+- `SHA256SUMS.txt` — checksums for both downloads.
 
-- `Orbita-0.1.0.zip` — cały projekt do uruchomienia i edycji.
-- `Orbita.html` — samodzielny plik do otwarcia w przeglądarce, bez rozpakowywania folderów.
-- `SHA256SUMS.txt` — sumy kontrolne plików do pobrania.
+See [CHANGELOG.md](CHANGELOG.md) for the release history and [VERSION](VERSION) for the current version number. The standalone HTML also includes the license and data source notices.
 
-Historię wydań opisuje [CHANGELOG.md](CHANGELOG.md), a bieżący numer jest zapisany w [VERSION](VERSION). Plik HTML zawiera również tekst licencji i informacje o źródłach danych.
+## Getting started
 
-## Pierwsze uruchomienie
+1. Extract the entire ZIP archive into a folder on your computer.
+2. Open **index.html** in a current version of Chrome, Edge, Firefox or Safari.
+3. To edit the project, open the extracted folder in an editor such as Visual Studio Code. Save your changes and refresh the browser tab.
 
-1. Rozpakuj całe archiwum ZIP do dowolnego folderu na komputerze.
-2. Otwórz plik **index.html** w aktualnej wersji Chrome, Edge, Firefox lub Safari.
-3. Aby zmienić projekt, otwórz rozpakowany folder w edytorze, np. Visual Studio Code. Po zapisaniu zmiany odśwież kartę.
+Keep the **src** and **dane** folders next to index.html. The local version works offline. Alternatively, download **Orbita.html** and open that single file.
 
-Zachowaj foldery **src** i **dane** obok pliku index.html. Wersja lokalna działa również bez internetu.
+## Controls
 
-## Sterowanie
+- Select a planet on the map or in the panel. **Follow** keeps it in the centre of the view.
+- Drag the background to change the viewing angle. Scroll to zoom. **True scale** supports zoom levels up to 128×.
+- Move the timeline slider or enter a date and time in UTC. The triangle buttons play backwards and forwards; the middle button pauses playback.
+- Select **± 100 years**, then choose a playback direction. At 5 years per second, a century takes about 20 seconds. The range is shortened near the 1900–2149 boundaries.
+- **Back to now** reads the current time from your computer. Automatic updates run while the page is open. When you return to the tab, the app checks whether the view needs refreshing.
+- Click **T** to toggle planet labels. The fullscreen-style button hides the interface; press **Esc** to restore it.
 
-- Wybierz planetę na mapie albo w panelu. „Śledź” utrzymuje ją w środku widoku.
-- Przeciągnij tło, aby zmienić kąt patrzenia. Kółko myszy zmienia powiększenie. W skali rzeczywistej można dojść do 128×.
-- Przeciągnij suwak albo wpisz datę i godzinę UTC. Trójkąty uruchamiają odtwarzanie wstecz i do przodu. Środkowy przycisk je zatrzymuje.
-- Wybierz „± 100 lat”, a następnie kierunek. Przy 5 latach na sekundę pełne stulecie trwa około 20 sekund. Przy granicach lat 1900–2149 zakres się skraca.
-- „Wróć do teraz” pobiera czas z zegara komputera. Automatyczna aktualizacja działa, gdy strona jest otwarta. Po powrocie do karty aplikacja sprawdza aktualność widoku.
-- T przełącza podpisy. Przycisk z narożnikami ukrywa panel, a klawisz Esc go przywraca.
+Dates on the timeline use `YYYY-MM-DD`; times are in UTC. Numbers use English formatting, with a decimal point and comma thousands separators.
 
-## Pliki projektu
+## Project files
 
-| Plik | Zawartość |
+| File | Purpose |
 | --- | --- |
-| index.html | Układ strony i polskie napisy |
-| src/style.css | Kolory, typografia i układ na różnych ekranach |
-| src/planets.js | Parametry planet i obliczenia orbit |
-| src/timeline.js | Obsługa dat, efemeryd, interpolacji i odtwarzania |
-| src/view.js | Rysowanie na Canvas, przybliżanie i panel planety |
-| src/app.js | Uruchomienie aplikacji, przyciski i obsługa myszy |
-| dane/horizons.js | Lokalne dane astronomiczne, plik generowany automatycznie |
-| server.py | Opcjonalny serwer lokalny do pobierania gęstszych danych |
-| tools/pack.py | Eksport do jednego pliku Orbita.html |
-| tools/data.py | Ponowne przygotowanie danych z JPL Horizons |
-| VERSION | Numer bieżącej wersji |
-| CHANGELOG.md | Historia wydań |
-| LICENSE | Pełny tekst licencji MIT |
-| THIRD_PARTY_NOTICES.md | Informacje o zewnętrznych źródłach danych |
+| index.html | Page structure and English interface text |
+| src/style.css | Colours, typography and responsive layout |
+| src/planets.js | Planet parameters and orbit calculations |
+| src/timeline.js | Dates, ephemerides, interpolation and playback |
+| src/view.js | Canvas rendering, zoom and planet details |
+| src/app.js | Startup, buttons and pointer controls |
+| dane/horizons.js | Local astronomical data, generated automatically |
+| server.py | Optional local server for fetching more frequent samples |
+| tools/pack.py | Export to a standalone Orbita.html file |
+| tools/data.py | Rebuild the dataset from JPL Horizons |
+| VERSION | Current version number |
+| CHANGELOG.md | Release history |
+| LICENSE | Full MIT license text |
+| THIRD_PARTY_NOTICES.md | External data source notices |
+| docs/screenshot.png | English interface preview |
 
-Kolejność ładowania skryptów w index.html ma znaczenie. Klasyczne skrypty pozwalają otwierać projekt bez serwera.
+The script loading order in index.html matters. Classic scripts allow the project to open without a web server.
 
-## Dane i dokładność
+## Data and accuracy
 
-Pozycje i prędkości środków ośmiu planet pochodzą z [NASA/JPL Horizons](https://ssd.jpl.nasa.gov/horizons/). Obliczenia dotyczą środka Słońca i ekliptyki J2000, bez korekty czasu przelotu światła. Tabela zawiera wektory w jednostkach astronomicznych oraz jednostkach astronomicznych na dobę. Parametry fizyczne pochodzą z [tabel JPL](https://ssd.jpl.nasa.gov/planets/phys_par.html).
+Positions and velocities of the centres of all eight planets come from [NASA/JPL Horizons](https://ssd.jpl.nasa.gov/horizons/). Calculations use the centre of the Sun and the J2000 ecliptic frame, without light-time correction. Vectors are expressed in astronomical units and astronomical units per day. Physical parameters come from the [JPL tables](https://ssd.jpl.nasa.gov/planets/phys_par.html).
 
-Dla całego okresu są dostępne próbki co 3 dni. Dla krótkich zakresów wybranych wokół roku 2026 dołączono też próbki co 12 godzin z lat 2025–2027. Między próbkami aplikacja wyznacza przybliżone pozycje i prędkości metodą Hermite’a. Odświeżanie offline przelicza widok z zapisanych danych. Częstotliwość odświeżania nie zmienia odstępu między próbkami.
+Samples every 3 days cover the full date range. For shorter ranges around 2026, the app also includes 12-hour samples spanning 2025–2027. Between samples, positions and velocities are approximated using Hermite interpolation. Offline refresh recalculates the view from the stored data; the refresh interval does not change the sampling interval.
 
-Tarcze planet są powiększone. Skala czytelna dodatkowo kompresuje odległości. Linie orbit pokazują chwilowe elipsy oskulacyjne. Przy bardzo szybkim odtwarzaniu planety wewnętrzne mogą pozornie poruszać się wstecz.
+Planet discs are enlarged. Readable scale also compresses distances. Orbit lines show instantaneous osculating ellipses. At very high playback speeds, inner planets may appear to move backwards.
 
-## Opcjonalne narzędzia
+## Optional tools
 
-Wystarczy Python 3.10 lub nowszy z biblioteką standardową. Otwórz terminal w folderze projektu. Poniżej podano komendy dla macOS i Linuksa. W Windows zamiast python3 użyj py -3.
+Python 3.10 or later is sufficient; only the standard library is used. Open a terminal in the project folder. The commands below are for macOS and Linux. On Windows, replace `python3` with `py -3`.
 
-- `python3 server.py` uruchamia serwer pod adresem http://127.0.0.1:8765/ dostępnym tylko z tego komputera. Otwórz adres w przeglądarce. Przy krótkich zakresach dla innych lat aplikacja spróbuje pobrać z JPL próbki co 12 godzin i zachowa je w folderze .cache. Jeśli pobranie się nie uda, użyje lokalnych próbek co 3 dni. Serwer zatrzymasz skrótem Ctrl+C.
-- `python3 tools/pack.py` tworzy w folderze projektu samodzielny plik Orbita.html z aktualnego kodu i danych. Możesz go przenieść osobno.
-- `python3 tools/data.py` pobiera dane przez internet i odtwarza dane/horizons.js. Skrypt ponownie wykorzystuje próbki z .cache. Aby pobrać wszystko od początku, przed uruchomieniem zmień nazwę tego folderu i zatrzymaj serwer. Po aktualizacji danych możesz ponownie uruchomić tools/pack.py.
+- `python3 server.py` starts a server at http://127.0.0.1:8765/, accessible only from your computer. Open that address in your browser. For short ranges in other years, the app attempts to fetch 12-hour JPL samples and caches them in .cache. If the request fails, it falls back to local 3-day samples. Press Ctrl+C to stop the server.
+- `python3 tools/pack.py` creates a standalone Orbita.html in the project folder using the current code and data. You can move this file independently.
+- `python3 tools/data.py` downloads data and rebuilds dane/horizons.js. It reuses samples in .cache. To download everything again, stop the server and rename that folder before running the script. After updating the data, you can rerun tools/pack.py.
 
-## Zgłaszanie błędów i rozwój
+## Issues and contributions
 
-Błędy i propozycje zgłaszaj w [Issues](https://github.com/DamJanJot/uklad_sloneczny/issues). Podaj wersję Orbity, przeglądarkę oraz kroki pozwalające odtworzyć problem. Zmiany w kodzie możesz zaproponować przez pull request.
+Report bugs and suggestions in [Issues](https://github.com/DamJanJot/uklad_sloneczny/issues). Include the Orbita version, browser and steps to reproduce the problem. Code contributions are welcome through pull requests.
 
-Wersje mają postać `MAJOR.MINOR.PATCH`; tag wydania ma prefiks `v`, np. `v0.1.0`. Przed kolejnym wydaniem zaktualizuj `VERSION`, oznaczenie w `index.html`, README i changelog, a następnie ponownie wygeneruj samodzielny plik HTML.
+Versions use `MAJOR.MINOR.PATCH`; release tags have a `v` prefix, such as `v0.1.1`. Before a new release, update VERSION, the version in index.html, README and the changelog, then regenerate the standalone HTML.
 
-## Licencja i autor
+## License and author
 
 Copyright (c) 2026 Damian (DamJanJot).
 
-Kod i dokumentacja projektu są udostępnione na [licencji MIT](LICENSE). Standardowy tekst licencji jest dostępny również w [Open Source Initiative](https://opensource.org/license/mit).
+Project code and documentation are available under the [MIT license](LICENSE). The standard license text is also available from the [Open Source Initiative](https://opensource.org/license/mit).
 
-Dane astronomiczne pochodzą z NASA/JPL. Ich pochodzenie i rozdzielenie od licencji kodu opisuje [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Astronomical data comes from NASA/JPL. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for its provenance and how it is distinguished from the code license.

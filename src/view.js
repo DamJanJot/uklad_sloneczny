@@ -4,7 +4,7 @@ function updateDetails() {
   showParameters(i);
   $("#planet-name").textContent = names[i];
   $("#type").textContent =
-    (i < 4 ? "PLANETA SKALISTA" : i < 6 ? "GAZOWY OLBRZYM" : "LODOWY OLBRZYM") +
+    (i < 4 ? "ROCKY PLANET" : i < 6 ? "GAS GIANT" : "ICE GIANT") +
     " · " +
     String(i + 1).padStart(2, "0");
   $("#description").textContent = descriptions[i];
@@ -15,7 +15,7 @@ function updateDetails() {
   if (!states.length) return;
   let s = states[i],
     fmt = (x, n) =>
-      x.toLocaleString("pl-PL", { minimumFractionDigits: n, maximumFractionDigits: n });
+      x.toLocaleString("en-GB", { minimumFractionDigits: n, maximumFractionDigits: n });
   $("#distance").textContent = fmt(norm(s.slice(1, 4)), 3) + " au";
   $("#speed").textContent = fmt((norm(s.slice(4, 7)) * 149597870.7) / 86400, 2) + " km/s";
   $("#height").textContent = fmt(s[3], 4) + " au";
@@ -58,7 +58,7 @@ let following = false,
 function follow(on) {
   following = on;
   $("#follow").setAttribute("aria-pressed", String(on));
-  $("#follow").textContent = on ? "Przestań śledzić" : "Śledź";
+  $("#follow").textContent = on ? "Stop following" : "Follow";
 }
 $("#follow").onclick = () => {
   follow(!following);
@@ -71,7 +71,7 @@ function updatePresets() {
   const picker = $("#zoom-presets");
   picker.replaceChildren();
   for (const n of [0.5, 1, 2, 4, 8, 16, 32, 64, 128]) {
-    if (n <= zoomLimit()) picker.add(new Option(n.toLocaleString("pl-PL") + "×", n));
+    if (n <= zoomLimit()) picker.add(new Option(n.toLocaleString("en-GB") + "×", n));
   }
 }
 function setZoom(next) {
@@ -79,7 +79,7 @@ function setZoom(next) {
   render();
 }
 function updateZoom() {
-  const value = zoom.toLocaleString("pl-PL", { maximumFractionDigits: zoom < 1 ? 2 : 1 }) + "×";
+  const value = zoom.toLocaleString("en-GB", { maximumFractionDigits: zoom < 1 ? 2 : 1 }) + "×";
   $("#zoom-value").textContent = value;
   $("#zoom-presets").value = String(zoom);
   $("#zoom-in").disabled = zoom >= zoomLimit();
@@ -160,7 +160,7 @@ function render() {
   if (showLabels && sun[0] >= 0 && sun[0] <= W && sun[1] >= 0 && sun[1] <= H) {
     ctx.fillStyle = "#b8a78c";
     ctx.font = "10px system-ui";
-    ctx.fillText("Słońce", sun[0] + 15, sun[1] + 4);
+    ctx.fillText("Sun", sun[0] + 15, sun[1] + 4);
   }
   points = states.map((s, i) => ({ i, p: project(s.slice(1, 4)) }));
   points.forEach(({ i, p }) => {

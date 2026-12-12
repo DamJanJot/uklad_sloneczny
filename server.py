@@ -13,13 +13,13 @@ ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / '.cache'
 CACHE.mkdir(exist_ok=True)
 LOCK = threading.Lock()
-PLANETS = [(199,'Merkury'),(299,'Wenus'),(399,'Ziemia'),(499,'Mars'),
-           (599,'Jowisz'),(699,'Saturn'),(799,'Uran'),(899,'Neptun')]
+PLANETS = [(199,'Mercury'),(299,'Venus'),(399,'Earth'),(499,'Mars'),
+           (599,'Jupiter'),(699,'Saturn'),(799,'Uranus'),(899,'Neptune')]
 
 def ephemeris(day, timeline=False):
     date = dt.date.fromisoformat(day)
     if not 1900 <= date.year <= 2149:
-        raise ValueError('Wybierz rok od 1900 do 2149.')
+        raise ValueError('Choose a year between 1900 and 2149.')
     if timeline:
         # A full year plus a year on each side for scrubbing across New Year.
         first = dt.date(max(1900,date.year-1),1,1)
@@ -46,20 +46,20 @@ def ephemeris(day, timeline=False):
                 result = json.load(response)
             raw = result.get('result', '')
             if '$$SOE' not in raw or '$$EOE' not in raw:
-                raise RuntimeError('JPL nie zwróciło kompletnych efemeryd. Spróbuj ponownie.')
+                raise RuntimeError('JPL returned incomplete ephemerides. Please try again.')
             rows = []
             for line in raw.split('$$SOE')[1].split('$$EOE')[0].strip().splitlines():
                 cols = line.split(',')
                 row = [float(cols[0])] + [float(x) for x in cols[2:8]]
                 if len(row) != 7 or not all(math.isfinite(x) for x in row):
-                    raise RuntimeError('Nieprawidłowe dane JPL.')
+                    raise RuntimeError('Invalid JPL data.')
                 rows.append(row)
             if timeline:
                 origin = (first-dt.date(1970,1,1)).days+2440587.5
                 if any(abs(row[0]-origin-i/2)>1e-6 for i,row in enumerate(rows)):
-                    raise RuntimeError('Nieciągły zakres efemeryd.')
+                    raise RuntimeError('Non-contiguous ephemeris data.')
             if len(rows) != count:
-                raise RuntimeError('Niekompletne dane godzinowe JPL.')
+                raise RuntimeError('Incomplete hourly JPL data.')
             provenance = [x.strip() for x in raw.splitlines()
                           if x.startswith(('Target body name:', 'Center body name:','Reference frame :'))]
             planets.append({'id':code,'name':name,'rows':rows,'provenance':provenance})
@@ -89,7 +89,7 @@ class Handler(BaseHTTPRequestHandler):
             day = urllib.parse.parse_qs(url.query).get('date', [''])[0]
             try:
                 if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', day):
-                    raise ValueError('Nieprawidłowa data.')
+                    raise ValueError('Invalid date.')
                 payload = ephemeris(day, timeline=True)
             except ValueError:
                 return self.send_error(400)
@@ -116,7 +116,7 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == '__main__':
     with ThreadingHTTPServer(('127.0.0.1', 8765), Handler) as server:
-        print('Orbita: http://127.0.0.1:8765/  (Ctrl+C kończy pracę)', flush=True)
+        print('Orbita: http://127.0.0.1:8765/  (Ctrl+C to stop)', flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

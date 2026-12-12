@@ -1,13 +1,13 @@
-# Źródła zewnętrzne
+# Third-party notices
 
-## Dane astronomiczne NASA/JPL
+## NASA/JPL astronomical data
 
-- Efemerydy planet: [NASA/JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), usługa grupy Solar System Dynamics w Jet Propulsion Laboratory.
-- Dokumentacja danych: [Horizons System Manual](https://ssd.jpl.nasa.gov/horizons/manual.html).
-- Parametry fizyczne planet: [JPL Planetary Physical Parameters](https://ssd.jpl.nasa.gov/planets/phys_par.html).
+- Planetary ephemerides: [NASA/JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), provided by the Solar System Dynamics group at the Jet Propulsion Laboratory.
+- Data documentation: [Horizons System Manual](https://ssd.jpl.nasa.gov/horizons/manual.html).
+- Physical parameters: [JPL Planetary Physical Parameters](https://ssd.jpl.nasa.gov/planets/phys_par.html).
 
-Plik `dane/horizons.js` zawiera lokalną reprezentację danych pobranych z Horizons. Skrypty `tools/data.py` i `server.py` przygotowują lub uzupełniają te dane. Opis układu odniesienia, jednostek, zakresu dat i interpolacji znajduje się w README oraz w aplikacji.
+The file `dane/horizons.js` contains a local representation of data retrieved from Horizons. The `tools/data.py` and `server.py` scripts prepare or supplement this data. The reference frame, units, date range and interpolation are described in the README and in the app.
 
-Licencja MIT Orbity obejmuje kod i dokumentację projektu. Nie stanowi nadania licencji MIT na zewnętrzne dane NASA/JPL ani przeniesienia praw do nazw i znaków ich dostawców. Przy dalszym udostępnianiu danych zachowaj informacje o ich pochodzeniu.
+Orbita's MIT license covers the project code and documentation. It does not grant an MIT license to external NASA/JPL data or transfer rights to the providers' names or trademarks. Retain the data provenance when redistributing it.
 
-Orbita jest niezależnym projektem i nie jest oficjalną aplikacją NASA ani JPL.
+Orbita is an independent project and is not an official NASA or JPL application.

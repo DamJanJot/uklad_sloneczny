@@ -14,16 +14,16 @@ const colors = [
 ];
 const sizes = [3.5, 5.5, 6, 4.5, 13, 11, 8, 7.5];
 const descriptions = [
-  "Najmniejsza planeta. Okrąża Słońce w około 88 dni.",
-  "Świat skryty pod gęstą atmosferą i jasnymi chmurami.",
-  "Nasz dom. Trzecia planeta od Słońca, z oceanami na powierzchni.",
-  "Skalisty świat z rdzawymi pustyniami i polarnymi czapami.",
-  "Największa planeta. Gazowy olbrzym o burzliwej atmosferze.",
-  "Gazowy olbrzym otoczony rozległym układem pierścieni.",
-  "Lodowy olbrzym o osi obrotu niemal leżącej w płaszczyźnie orbity.",
-  "Najdalsza z ośmiu planet. Jeden obieg trwa około 165 lat.",
+  "The smallest planet. It orbits the Sun in about 88 days.",
+  "A world hidden beneath a dense atmosphere and bright clouds.",
+  "Our home. The third planet from the Sun, with oceans on its surface.",
+  "A rocky world with rust-red deserts and polar ice caps.",
+  "The largest planet. A gas giant with a turbulent atmosphere.",
+  "A gas giant surrounded by an extensive ring system.",
+  "An ice giant whose rotation axis lies almost in its orbital plane.",
+  "The most distant of the eight planets. One orbit takes about 165 years.",
 ];
-const names = ["Merkury", "Wenus", "Ziemia", "Mars", "Jowisz", "Saturn", "Uran", "Neptun"];
+const names = ["Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"];
 // NASA/JPL Planetary Physical Parameters: equatorial radius (km),
 // signed sidereal rotation period (days), orbital period (Julian years).
 const parameters = [
@@ -39,18 +39,18 @@ const parameters = [
 function showParameters(i) {
   const [radius, period, years] = parameters[i];
   const minutes = Math.round(Math.abs(period) * 1440);
-  const pl = (x, n) => x.toLocaleString("pl-PL", { maximumFractionDigits: n });
+  const formatNumber = (x, n) => x.toLocaleString("en-GB", { maximumFractionDigits: n });
   $("#spin").textContent =
     minutes >= 2880
-      ? pl(Math.abs(period), 2) + " dni"
+      ? formatNumber(Math.abs(period), 2) + " days"
       : Math.floor(minutes / 60) + " h " + (minutes % 60) + " min";
-  $("#direction").textContent = period < 0 ? "Wsteczny" : "Prosty";
+  $("#direction").textContent = period < 0 ? "Retrograde" : "Prograde";
   $("#direction").title =
-    period < 0 ? "Przeciwny do kierunku obiegu Słońca" : "Zgodny z kierunkiem obiegu Słońca";
+    period < 0 ? "Opposite to the direction of orbit around the Sun" : "In the same direction as the orbit around the Sun";
   $("#equator-speed").textContent =
-    pl((2 * Math.PI * radius) / (Math.abs(period) * 24), 0) + " km/h";
-  $("#year").textContent = i < 4 ? pl(years * 365.25, 2) + " dni" : pl(years, 2) + " lat";
-  $("#diameter").textContent = pl(2 * radius, 0) + " km";
+    formatNumber((2 * Math.PI * radius) / (Math.abs(period) * 24), 0) + " km/h";
+  $("#year").textContent = i < 4 ? formatNumber(years * 365.25, 2) + " days" : formatNumber(years, 2) + " years";
+  $("#diameter").textContent = formatNumber(2 * radius, 0) + " km";
 }
 const massRatios = [
   1.6601e-7, 2.4478e-6, 3.0035e-6, 3.2272e-7, 0.00095479, 0.00028589, 0.00004366, 0.00005151,
@@ -77,7 +77,7 @@ let W = 0,
   moved = false,
   stars = [];
 function prepareFine(block) {
-  if (block.planets?.length !== 8 || block.stepHours !== 12) throw Error("Niekompletne dane JPL.");
+  if (block.planets?.length !== 8 || block.stepHours !== 12) throw Error("Incomplete JPL data.");
   block.start = Date.parse(block.date + "T00:00Z") / 60000;
   block.end = block.start + (block.planets[0].rows.length - 1) * block.stepHours * 60;
   return block;

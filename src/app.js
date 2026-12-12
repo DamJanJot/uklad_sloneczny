@@ -14,8 +14,8 @@ function setScale(value) {
     $("#" + id).setAttribute("aria-pressed", String(on));
   }
   $("#scale-note").textContent = value
-    ? "Rzeczywiste proporcje odległości · wielkości planet umowne"
-    : "Odległości skompresowane · wielkości planet umowne";
+    ? "True distance scale · planet sizes exaggerated"
+    : "Distances compressed · planet sizes exaggerated";
   render();
 }
 $("#zoom-in").onclick = () => setZoom(zoom * 1.25);

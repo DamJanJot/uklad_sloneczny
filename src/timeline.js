@@ -15,7 +15,7 @@ const iso = (t) => new Date(t * MINUTE).toISOString().slice(0, 16);
 const pad = (n) => String(n).padStart(2, "0");
 function displayTime(t, short = false) {
   const d = new Date(t * MINUTE);
-  const date = pad(d.getUTCDate()) + "." + pad(d.getUTCMonth() + 1) + "." + d.getUTCFullYear();
+  const date = d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
   return short ? date : date + " · " + pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()) + " UTC";
 }
 function currentMoment() {
@@ -29,7 +29,7 @@ function message(text, error = false) {
 function setLive(value) {
   live = value;
   $("#now").classList.toggle("active", value);
-  $("#now").textContent = value ? "● Obecny układ" : "Wróć do teraz";
+  $("#now").textContent = value ? "● Live view" : "Back to now";
 }
 function controls() {
   const disabled = !data || !!pendingMoment;
@@ -85,13 +85,13 @@ function getCenturies() {
     end < latest ||
     file.length !== 3 + 8 * 6 * count
   )
-    throw Error("Niekompletne dane wieloletnie.");
+    throw Error("Incomplete long-range data.");
   const planets = names.map((name, i) => ({
     name,
     count,
     inner: i < 4,
     values: file.subarray(3 + i * 6 * count, 3 + (i + 1) * 6 * count),
-    provenance: ["NASA/JPL Horizons", "DE441", "Ekliptyka J2000"],
+    provenance: ["NASA/JPL Horizons", "DE441", "Ecliptic J2000"],
   }));
   centuryData = { start, end, stepHours: step * 24, planets };
   return centuryData;
@@ -168,7 +168,7 @@ function displayAt(t) {
   loadedMoment = iso(t);
   dateField.value = loadedMoment;
   $("#status").textContent =
-    (live ? "Aktualizacja automatyczna" : playback ? "Odtwarzanie" : "Wybrana data") +
+    (live ? "Automatic updates" : playback ? "Playback" : "Selected date") +
     " · " +
     loadedMoment.replace("T", " ") +
     " UTC";
@@ -183,7 +183,7 @@ async function load(moment, automatic = false) {
   const id = ++requestId;
   pendingMoment = moment;
   controls();
-  message("Wczytuję oś czasu…");
+  message("Loading timeline…");
   try {
     let result = isLong() ? null : dataCache.get(year);
     if (!isLong() && !result && window.ORBITA_API) {
@@ -210,9 +210,9 @@ async function load(moment, automatic = false) {
     activeRate = ratePicker.value;
     $("#toast").hidden = true;
     $("#provenance").textContent =
-      "Źródło dla Ziemi · " +
+      "Earth data source · " +
       data.planets[2].provenance.join(" · ") +
-      " · Próbki co " +
+      " · Samples every " +
       data.stepHours +
       " h";
     if (live) refreshAt = Date.now() + Number($("#interval").value) * 3600000;
@@ -223,11 +223,11 @@ async function load(moment, automatic = false) {
     spanPicker.value = activeSpan;
     ratePicker.value = activeRate;
     nextRetry = Date.now() + 60000;
-    message("Brakuje danych planet. Rozpakuj cały folder projektu i otwórz index.html.", true);
+    message("Planet data is missing. Extract the entire project folder and open index.html.", true);
     if (loadedMoment) dateField.value = loadedMoment;
     $("#status").textContent = loadedMoment
-      ? "Ostatni widok · " + loadedMoment.replace("T", " ") + " UTC"
-      : "Brak danych JPL";
+      ? "Last view · " + loadedMoment.replace("T", " ") + " UTC"
+      : "JPL data unavailable";
   } finally {
     if (id === requestId) {
       pendingMoment = "";
@@ -324,7 +324,7 @@ dateField.onfocus = () => {
 };
 dateField.onchange = () => {
   if (!dateField.checkValidity() || !dateField.value) {
-    message("Wybierz datę z lat 1900–2149.", true);
+    message("Choose a date between 1900 and 2149.", true);
     return;
   }
   load(dateField.value);
